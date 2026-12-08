@@ -7,8 +7,7 @@ A Python command-line application that analyzes Texas Hold'em situations in *Red
 Version 1.0.0 is the first complete command-line release. Users can manually enter an RDR2 poker situation and receive a probability-based recommendation with an explanation.
 
 ## In Development
-Screenshot-based card recognition using computer vision. The advisor will identify player and community cards directly from RDR2 gameplay.
-
+The vision prototype crops the player’s hand and community-card row from gameplay screenshots, then saves each of the five community-card slots as a separate image. Recognizing each card’s rank and suit is the next step.
 ## Current Features
 
 - Accepts compact card input such as `AS`, `KH`, and `10C`
@@ -81,6 +80,7 @@ py -m unittest discover -s tests
 See the [GitHub Releases](https://github.com/addiegregory/RDR2-Poker-Advisor/releases) page for version history and release notes.
 
 Current stable release: **v1.0.0 - Interactive Poker Advisor**
+
 ## Disclaimer
 
 This is an independent educational project and is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
