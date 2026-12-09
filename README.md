@@ -8,6 +8,7 @@ Version 1.0.0 is the first complete command-line release. Users can manually ent
 
 ## In Development
 The vision prototype crops the player’s hand and community-card row from gameplay screenshots, then saves each of the five community-card slots as a separate image. Recognizing each card’s rank and suit is the next step.
+
 ## Current Features
 
 - Accepts compact card input such as `AS`, `KH`, and `10C`
