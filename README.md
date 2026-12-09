@@ -8,7 +8,7 @@ Version 1.0.0 is the first complete command-line release. Users can manually ent
 
 ## In Development
 
-The vision prototype crops the player’s hand and community-card row from gameplay screenshots, then saves each of the five community-card slots as a separate image. Recognizing each card’s rank and suit is the next step.
+The vision prototype crops the player’s hand and community-card row from gameplay screenshots, then saves each of the five community-card slots as a separate image. The next step is to match each community-card slot against [six labeled reference images](https://github.com/addiegregory/RDR2-Poker-Advisor/tree/main/vision/templates/community): five face-up cards and one card back.
 
 ## Current Features
 
