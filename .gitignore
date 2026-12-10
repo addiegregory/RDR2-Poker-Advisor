@@ -219,3 +219,10 @@ __marimo__/
 
 # RDR2 Poker Advisor generated files
 vision/card_crops/
+
+# PyCharm
+.idea/
+
+# Local full-size captures; hand01 screenshots stay tracked as test fixtures
+vision/screenshots/*
+!vision/screenshots/hand01_*.png
