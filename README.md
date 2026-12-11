@@ -1,5 +1,7 @@
 # RDR2-Poker-Advisor
 
+[![Tests](https://github.com/addiegregory/RDR2-Poker-Advisor/actions/workflows/tests.yml/badge.svg)](https://github.com/addiegregory/RDR2-Poker-Advisor/actions/workflows/tests.yml)
+
 A Python command-line application that analyzes Texas Hold'em situations in *Red Dead Redemption 2*. The advisor evaluates the player's cards, estimates equity through Monte Carlo simulation, compares that equity with pot odds, and recommends whether to check, call, raise, or fold.
 
 ## Project Status
