@@ -67,6 +67,16 @@ Opponent cards are currently modeled as uniformly random. Version 1.0.0 does not
 
 Computer-vision support is currently experimental and not included in the stable v1.0.0 release.
 
+## Setup
+
+The command-line advisor uses only the Python standard library. The vision prototype needs the packages listed in `requirements.txt`:
+
+```bash
+py -m venv .venv
+.venv\Scripts\activate
+py -m pip install -r requirements.txt
+```
+
 ## Running the Program
 
 From the project folder, run:
