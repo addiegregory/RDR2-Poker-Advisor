@@ -3,7 +3,7 @@ from card import Card
 
 
 class Deck:
-    """ Represents standard 54-card deck """
+    """ Represents standard 52-card deck """
 
 
     def __init__(self):
