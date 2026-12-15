@@ -1,5 +1,10 @@
 from pathlib import Path
+
 import cv2
+
+# Run this script as a file (right-click Run in PyCharm, or
+# `python vision/split_community_cards.py`); the shared code lives next to it.
+from regions import split_slots
 
 
 def main():
@@ -12,14 +17,8 @@ def main():
         if row is None:
             raise ValueError(f"Could not read {path.name}")
 
-        # The HUD has five evenly spaced slots, including face-down cards.
-        width = row.shape[1]
-        for i in range(5):
-            left = i * width // 5
-            right = (i + 1) * width // 5
-            card = row[:, left:right]
-
-            filename = f"{path.stem}_slot{i + 1}.png"
+        for i, card in enumerate(split_slots(row), start=1):
+            filename = f"{path.stem}_slot{i}.png"
             cv2.imwrite(str(output_dir / filename), card)
 
 
