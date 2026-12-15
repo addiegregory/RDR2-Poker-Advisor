@@ -1,0 +1,20 @@
+{
+  "reference_size": {
+    "width": 3840,
+    "height": 1620
+  },
+  "regions": {
+    "player": {
+      "x": 0.44974,
+      "y": 0.609259,
+      "width": 0.108594,
+      "height": 0.228395
+    },
+    "community": {
+      "x": 0.866406,
+      "y": 0.010494,
+      "width": 0.132031,
+      "height": 0.088272
+    }
+  }
+}
