@@ -12,17 +12,27 @@ Examples (run from anywhere):
     python vision/crop_regions.py --recalibrate --reference path/to/hand02_river_full.png
 """
 import argparse
-import json
 import sys
 from pathlib import Path
 
 import cv2
 
+# Run this script as a file (right-click Run in PyCharm, or
+# `python vision/crop_regions.py`); the shared code lives next to it.
+from regions import (
+    REGION_NAMES,
+    REGIONS_PATH,
+    RegionsError,
+    box_to_fractions,
+    crop_region,
+    load_regions,
+    save_regions
+)
+
 
 VISION_DIR = Path(__file__).parent
 SCREENSHOT_DIR = VISION_DIR / "screenshots"
 CROP_DIR = VISION_DIR / "card_crops"
-REGIONS_PATH = VISION_DIR / "regions.json"
 
 DEFAULT_REFERENCE = SCREENSHOT_DIR / "hand01_river_full.png"
 
@@ -40,41 +50,6 @@ WINDOW_TITLES = {
     "player": "Select Player Cards",
     "community": "Select Community Cards",
 }
-
-
-def box_to_fractions(box, image_width, image_height):
-    """Turn a pixel box (x, y, width, height) into fractions of the image size."""
-    x, y, width, height = box
-
-    return {
-        "x": round(x / image_width, 6),
-        "y": round(y / image_height, 6),
-        "width": round(width / image_width, 6),
-        "height": round(height / image_height, 6)
-    }
-
-
-def fractions_to_box(region, image_width, image_height):
-    """Turn saved fractions back into a pixel box for an image of this size."""
-    x = round(region["x"] * image_width)
-    y = round(region["y"] * image_height)
-    width = round(region["width"] * image_width)
-    height = round(region["height"] * image_height)
-
-    # Keep the box inside the image in case the numbers are slightly off.
-    x = min(max(x, 0), image_width - 1)
-    y = min(max(y, 0), image_height - 1)
-    width = min(width, image_width - x)
-    height = min(height, image_height - y)
-
-    return x, y, width, height
-
-
-def crop_region(image, region):
-    height, width = image.shape[:2]
-    x, y, box_width, box_height = fractions_to_box(region, width, height)
-
-    return image[y:y + box_height, x:x + box_width]
 
 
 def read_image(path):
@@ -96,7 +71,8 @@ def draw_boxes(reference_path):
 
     regions = {}
 
-    for name, prompt in REGION_PROMPTS.items():
+    for name in REGION_NAMES:
+        prompt = REGION_PROMPTS[name]
         print(prompt)
 
         x, y, box_width, box_height = cv2.selectROI(
@@ -128,30 +104,6 @@ def draw_boxes(reference_path):
         "reference_size": {"width": width, "height": height},
         "regions": regions
     }
-
-
-def save_regions(data):
-    REGIONS_PATH.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-
-
-def load_regions():
-    try:
-        data = json.loads(REGIONS_PATH.read_text(encoding="utf-8"))
-
-        for name in REGION_PROMPTS:
-            for key in ("x", "y", "width", "height"):
-                float(data["regions"][name][key])
-
-        data["reference_size"]["width"]
-        data["reference_size"]["height"]
-
-    except (OSError, ValueError, KeyError, TypeError) as error:
-        sys.exit(
-            f"Could not read {REGIONS_PATH.name} ({error!r}). "
-            "Run again with --recalibrate."
-        )
-
-    return data
 
 
 def stage_name(path):
@@ -229,7 +181,10 @@ def main():
         save_regions(draw_boxes(reference))
         print(f"Saved the boxes to {REGIONS_PATH}")
 
-    data = load_regions()
+    try:
+        data = load_regions()
+    except RegionsError as error:
+        sys.exit(f"{error}. Run again with --recalibrate.")
 
     CROP_DIR.mkdir(parents=True, exist_ok=True)
 
