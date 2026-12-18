@@ -5,7 +5,7 @@
 [![Release](https://img.shields.io/github/v/release/addiegregory/RDR2-Poker-Advisor)](https://github.com/addiegregory/RDR2-Poker-Advisor/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE)
 
-**A poker advisor for *Red Dead Redemption 2* that reads the cards from a screenshot and recommends an action from Monte Carlo equity and pot odds.**
+**Poker decision support for *Red Dead Redemption 2*: a Monte Carlo equity engine that recommends an action, plus a computer vision card reader that says "unknown" instead of guessing.**
 
 <p align="center">
   <img src="docs/images/card-reader.png" alt="The card reader on a real screenshot: the community row is cropped, split into five slots, the rank and suit of each card are cut out as ink masks, and four cards plus one face-down card are read." width="720">

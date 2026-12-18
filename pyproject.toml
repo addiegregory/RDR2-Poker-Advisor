@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rdr2-poker-advisor"
 version = "1.2.0.dev0"
-description = "Windows advisor for Red Dead Redemption 2 poker: reads the table from a screenshot and recommends an action from Monte Carlo equity and pot odds."
+description = "Poker decision support for Red Dead Redemption 2: a Monte Carlo equity engine plus an OpenCV card reader that says unknown instead of guessing."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
