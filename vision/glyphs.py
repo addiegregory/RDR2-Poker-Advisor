@@ -8,11 +8,12 @@ always sit in the same two bands:
     rank band: the big letter or number at the top of the card
     suit band: the suit symbol underneath it
 
-Ink is anything dark or red on the cream card. Matching on ink masks ignores
-color, so a black 7 and a red 7 have the same rank mask; the color is read
-separately (see matching.py).
+Ink is anything dark or clearly red on the cream card. Matching on ink masks
+ignores color, so a black 7 and a red 7 have the same rank mask; the color is
+read separately (see matching.py). "Red" is judged by how much more red than
+green or blue a pixel is, not by fixed brightness limits, so small brightness
+changes do not turn red ink into background.
 """
-
 from dataclasses import dataclass
 
 import cv2
@@ -29,6 +30,20 @@ SUIT_BAND = (80, 128, 26, 76)
 # Same values and order as Card.VALID_RANKS, and the letters card_parser uses for suits.
 RANKS = ("2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A")
 SUITS = ("H", "D", "C", "S")
+
+# A pixel is red ink when its red channel beats green and blue by this much.
+RED_GAP = 60
+
+
+def split_card_code(code):
+    """'10S' -> ('10', 'S'). Returns None when the text is not a card code."""
+    code = code.strip().upper()
+    rank, suit = code[:-1], code[-1:]
+
+    if rank in RANKS and suit in SUITS:
+        return rank, suit
+
+    return None
 
 
 @dataclass(frozen=True)
@@ -67,7 +82,7 @@ def ink_masks(slot):
     red = slot[:, :, 2].astype(np.int16)
 
     dark = (blue + green + red) < 420
-    reddish = (red > 110) & (green < 90) & (blue < 90)
+    reddish = ((red - np.maximum(green, blue)) > RED_GAP) & (red > 110)
 
     return dark | reddish, reddish
 

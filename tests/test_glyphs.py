@@ -20,7 +20,8 @@ if cv2 is not None:
         SUIT_BAND,
         SUITS,
         extract_glyphs,
-        normalize_slot
+        normalize_slot,
+        split_card_code
     )
 
 
@@ -42,6 +43,15 @@ class TestGlyphs(unittest.TestCase):
     def test_ranks_and_suits_match_the_engine(self):
         self.assertEqual(RANKS, Card.VALID_RANKS)
         self.assertEqual(SUITS, tuple(SUIT_CODES))
+
+    def test_split_card_code(self):
+        self.assertEqual(split_card_code("10S"), ("10", "S"))
+        self.assertEqual(split_card_code("qd"), ("Q", "D"))
+        self.assertEqual(split_card_code(" ah "), ("A", "H"))
+
+        for bad in ("BACK", "1S", "10", "QX", "", "S"):
+            with self.subTest(code=bad):
+                self.assertIsNone(split_card_code(bad))
 
     def test_slots_are_resized_to_one_size(self):
         for width, height in ((101, 143), (102, 143), (51, 72), (202, 286)):
