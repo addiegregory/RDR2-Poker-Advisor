@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rdr2-poker-advisor"
+version = "1.2.0.dev0"
+description = "Windows advisor for Red Dead Redemption 2 poker: reads the table from a screenshot and recommends an action from Monte Carlo equity and pot odds."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Addison Gregory" }]
+requires-python = ">=3.12"
+dependencies = [
+    "opencv-python==5.0.0.93",
+    "numpy==2.5.5",
+    "mss==10.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+]
+
+[project.scripts]
+rdr2-advisor = "rdr2_advisor.cli:main"
+
+[project.urls]
+Repository = "https://github.com/addiegregory/RDR2-Poker-Advisor"
+
+[tool.setuptools.packages.find]
+include = ["rdr2_advisor*"]
+
+[tool.setuptools.package-data]
+"rdr2_advisor.vision" = [
+    "regions.json",
+    "templates/community/*.png",
+    "templates/glyphs/*.png",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

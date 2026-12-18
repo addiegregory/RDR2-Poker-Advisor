@@ -218,11 +218,11 @@ __marimo__/
 .streamlit/secrets.toml
 
 # RDR2 Poker Advisor generated files
-vision/card_crops/
+data/card_crops/
 
 # PyCharm
 .idea/
 
 # Local full-size captures; hand01 screenshots stay tracked as test fixtures
-vision/screenshots/*
-!vision/screenshots/hand01_*.png
+data/screenshots/*
+!data/screenshots/hand01_*.png
