@@ -9,8 +9,8 @@ except ImportError:  # the command-line advisor needs neither package
     np = None
 
 if cv2 is not None:
-    from vision.glyphs import SLOT_HEIGHT, SLOT_WIDTH
-    from vision.recognizer import (
+    from rdr2_advisor.vision.glyphs import SLOT_HEIGHT, SLOT_WIDTH
+    from rdr2_advisor.vision.recognizer import (
         BACK,
         CARD,
         EMPTY,
@@ -20,10 +20,10 @@ if cv2 is not None:
         recognize_row,
         recognize_slot
     )
-    from vision.stress import stress_test
+    from rdr2_advisor.vision.stress import stress_test
 
 
-CARD_DIR = Path(__file__).resolve().parent.parent / "vision" / "templates" / "community"
+from rdr2_advisor.paths import CARD_TEMPLATE_DIR as CARD_DIR
 KNOWN = ("QD", "10S", "7S", "6D", "8S")
 CREAM = (235, 240, 245)
 

@@ -2,10 +2,10 @@
 Save pictures of the rank and suit masks so you can check them by eye.
 
 For each image it writes slot | rank mask | suit mask side by side into
-vision/card_crops/glyph_preview/.
+data/card_crops/glyph_preview/.
 
-    python vision/preview_glyphs.py                    # the card templates
-    python vision/preview_glyphs.py path/to/slot1.png  # specific slot images
+    python scripts/preview_glyphs.py                    # the card templates
+    python scripts/preview_glyphs.py path/to/slot1.png  # specific slot images
 """
 
 import argparse
@@ -15,15 +15,16 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-# Let this file run as a script and still import the vision package.
+# Let this file run as a script and still import the rdr2_advisor package.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from vision.glyphs import extract_glyphs, normalize_slot
+from rdr2_advisor.vision.glyphs import extract_glyphs, normalize_slot
 
 
-VISION_DIR = Path(__file__).parent
-TEMPLATE_DIR = VISION_DIR / "templates" / "community"
-OUTPUT_DIR = VISION_DIR / "card_crops" / "glyph_preview"
+from rdr2_advisor.paths import CARD_TEMPLATE_DIR as TEMPLATE_DIR  # noqa: E402
+from rdr2_advisor.paths import CROP_DIR  # noqa: E402
+
+OUTPUT_DIR = CROP_DIR / "glyph_preview"
 
 
 def mask_to_image(mask, height):

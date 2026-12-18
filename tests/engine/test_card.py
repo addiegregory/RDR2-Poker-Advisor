@@ -1,5 +1,5 @@
 import unittest
-from card import Card
+from rdr2_advisor.engine.card import Card
 
 
 class TestCard(unittest.TestCase):

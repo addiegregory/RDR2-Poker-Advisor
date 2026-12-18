@@ -2,9 +2,9 @@
 Grab one screenshot of a monitor as a NumPy array (BGR, like cv2.imread).
 
 Run it to save a screenshot while the game is open (from the project folder):
-    python -m vision.capture --list                   # show monitor numbers and sizes
-    python -m vision.capture --delay 5 out.png        # wait 5 s so you can switch to the game
-    python -m vision.capture --monitor 2 --delay 5 out.png
+    python -m rdr2_advisor.vision.capture --list                   # show monitor numbers and sizes
+    python -m rdr2_advisor.vision.capture --delay 5 out.png        # wait 5 s so you can switch to the game
+    python -m rdr2_advisor.vision.capture --monitor 2 --delay 5 out.png
 
 RDR2 must run in borderless windowed mode. In exclusive fullscreen the capture
 usually comes back black.

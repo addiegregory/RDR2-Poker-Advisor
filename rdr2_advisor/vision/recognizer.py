@@ -22,14 +22,14 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from vision.glyphs import extract_glyphs, normalize_slot
-from vision.matching import (
+from rdr2_advisor.vision.glyphs import extract_glyphs, normalize_slot
+from rdr2_advisor.vision.matching import (
     GLYPH_TEMPLATE_DIR,
     load_glyph_templates,
     match_rank,
     match_suit
 )
-from vision.regions import crop_community_slots, split_slots
+from rdr2_advisor.vision.regions import crop_community_slots, split_slots
 
 
 CARD_DIR = Path(__file__).parent / "templates" / "community"

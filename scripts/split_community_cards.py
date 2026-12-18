@@ -1,14 +1,17 @@
+import sys
 from pathlib import Path
 
 import cv2
 
-# Run this script as a file (right-click Run in PyCharm, or
-# `python vision/split_community_cards.py`); the shared code lives next to it.
-from regions import split_slots
+# Let this file run as a script and still import the rdr2_advisor package.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from rdr2_advisor.paths import CROP_DIR  # noqa: E402
+from rdr2_advisor.vision.regions import split_slots  # noqa: E402
 
 
 def main():
-    crop_dir = Path(__file__).parent / "card_crops"
+    crop_dir = CROP_DIR
     output_dir = crop_dir / "community_slots"
     output_dir.mkdir(parents=True, exist_ok=True)
 

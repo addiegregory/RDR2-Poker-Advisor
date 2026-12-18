@@ -10,7 +10,7 @@ except ImportError:  # the command-line advisor needs neither package
     np = None
 
 if cv2 is not None:
-    from vision.evaluate import (
+    from rdr2_advisor.vision.evaluate import (
         LabelError,
         classify,
         evaluate,
@@ -19,13 +19,12 @@ if cv2 is not None:
         read_labels,
         summarize
     )
-    from vision.recognizer import BACK, CARD, EMPTY, UNKNOWN, SlotResult, load_templates
-    from vision.regions import load_regions
-    from vision.save_template import TemplateError, save_template
+    from rdr2_advisor.vision.recognizer import BACK, CARD, EMPTY, UNKNOWN, SlotResult, load_templates
+    from rdr2_advisor.vision.regions import load_regions
+    from rdr2_advisor.vision.save_template import TemplateError, save_template
 
 
-VISION_DIR = Path(__file__).resolve().parent.parent / "vision"
-CARD_DIR = VISION_DIR / "templates" / "community"
+from rdr2_advisor.paths import CARD_TEMPLATE_DIR as CARD_DIR
 
 
 def write_labels(folder, text):

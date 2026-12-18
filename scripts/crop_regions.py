@@ -1,15 +1,15 @@
 """
 Crop the player's cards and the community-card row out of full screenshots.
 
-The two boxes are drawn once and saved to vision/regions.json as fractions of
+The two boxes are drawn once and saved to rdr2_advisor/vision/regions.json as fractions of
 the screenshot size, so the same boxes can be reused on any screenshot (and,
 later, on a live capture from the app).
 
 Examples (run from anywhere):
-    python vision/crop_regions.py                  # reuse regions.json, crop every *_full.png
-    python vision/crop_regions.py --recalibrate    # redraw the boxes first
-    python vision/crop_regions.py path/to/hand02_flop_full.png
-    python vision/crop_regions.py --recalibrate --reference path/to/hand02_river_full.png
+    python scripts/crop_regions.py                  # reuse regions.json, crop every *_full.png
+    python scripts/crop_regions.py --recalibrate    # redraw the boxes first
+    python scripts/crop_regions.py path/to/hand02_flop_full.png
+    python scripts/crop_regions.py --recalibrate --reference path/to/hand02_river_full.png
 """
 import argparse
 import sys
@@ -17,9 +17,11 @@ from pathlib import Path
 
 import cv2
 
-# Run this script as a file (right-click Run in PyCharm, or
-# `python vision/crop_regions.py`); the shared code lives next to it.
-from regions import (
+# Let this file run as a script and still import the rdr2_advisor package.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from rdr2_advisor.paths import CROP_DIR, SCREENSHOT_DIR  # noqa: E402
+from rdr2_advisor.vision.regions import (  # noqa: E402
     REGION_NAMES,
     REGIONS_PATH,
     RegionsError,
@@ -29,10 +31,6 @@ from regions import (
     save_regions
 )
 
-
-VISION_DIR = Path(__file__).parent
-SCREENSHOT_DIR = VISION_DIR / "screenshots"
-CROP_DIR = VISION_DIR / "card_crops"
 
 DEFAULT_REFERENCE = SCREENSHOT_DIR / "hand01_river_full.png"
 
@@ -141,7 +139,7 @@ def parse_args():
         "screenshots",
         nargs="*",
         type=Path,
-        help="screenshots to crop (default: every *_full.png in vision/screenshots)"
+        help="screenshots to crop (default: every *_full.png in data/screenshots)"
     )
 
     parser.add_argument(

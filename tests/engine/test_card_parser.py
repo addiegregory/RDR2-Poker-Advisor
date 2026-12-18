@@ -1,6 +1,6 @@
 import unittest
 
-from card_parser import parse_card, parse_cards
+from rdr2_advisor.engine.card_parser import parse_card, parse_cards
 
 
 class TestCardParser(unittest.TestCase):

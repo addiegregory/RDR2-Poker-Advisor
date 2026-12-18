@@ -8,11 +8,11 @@ except ImportError:  # the command-line advisor needs neither package
     cv2 = None
     np = None
 
-from card import Card
-from card_parser import SUIT_CODES
+from rdr2_advisor.engine.card import Card
+from rdr2_advisor.engine.card_parser import SUIT_CODES
 
 if cv2 is not None:
-    from vision.glyphs import (
+    from rdr2_advisor.vision.glyphs import (
         RANK_BAND,
         RANKS,
         SLOT_HEIGHT,
@@ -25,7 +25,7 @@ if cv2 is not None:
     )
 
 
-CARD_DIR = Path(__file__).resolve().parent.parent / "vision" / "templates" / "community"
+from rdr2_advisor.paths import CARD_TEMPLATE_DIR as CARD_DIR
 
 
 def read_card(name):

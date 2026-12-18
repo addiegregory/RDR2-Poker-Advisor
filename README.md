@@ -10,7 +10,7 @@ Version 1.0.0 is the first complete command-line release. Users can manually ent
 
 ## In Development
 
-The vision prototype crops the player’s hand and community-card row from gameplay screenshots, then saves each of the five community-card slots as a separate image. The next step is to match each community-card slot against [six labeled reference images](https://github.com/addiegregory/RDR2-Poker-Advisor/tree/main/vision/templates/community): five face-up cards and one card back.
+The vision prototype crops the player’s hand and community-card row from gameplay screenshots, then saves each of the five community-card slots as a separate image. The next step is to match each community-card slot against [six labeled reference images](https://github.com/addiegregory/RDR2-Poker-Advisor/tree/main/rdr2_advisor/vision/templates/community): five face-up cards and one card back.
 
 ## Current Features
 
@@ -69,24 +69,44 @@ Computer-vision support is currently experimental and not included in the stable
 
 ## Setup
 
-The command-line advisor uses only the Python standard library. The vision prototype needs the packages listed in `requirements.txt`:
+Requires Python 3.12 or newer. From the project folder:
 
 ```bash
 py -m venv .venv
 .venv\Scripts\activate
-py -m pip install -r requirements.txt
+py -m pip install -e ".[dev]"
 ```
 
 ## Running the Program
 
-From the project folder, run:
+```bash
+rdr2-advisor
+```
+
+Or, without installing the command, `py -m rdr2_advisor`.
+
+To test, run:
 
 ```bash
-py main.py
+py -m pytest
 ```
-To test, run:
+
+To score the card recognizer on the labeled screenshots:
+
 ```bash
-py -m unittest discover -s tests
+py -m rdr2_advisor.vision.evaluate --stress 200
+```
+
+## Project Layout
+
+```text
+rdr2_advisor/        the installable package
+  engine/            cards, hand evaluation, Monte Carlo equity and advice
+  vision/            screen capture, regions, card recognition and evaluation
+  cli.py             the command-line advisor
+scripts/             developer tools: cropping, template building, previews
+data/                labels.csv, screenshots and evaluation crops
+tests/               engine/ and vision/ tests
 ```
 
 ## Releases

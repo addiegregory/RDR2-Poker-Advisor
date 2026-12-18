@@ -1,6 +1,6 @@
 import unittest
-from card import Card
-from hand_evaluator import HandEvaluator
+from rdr2_advisor.engine.card import Card
+from rdr2_advisor.engine.hand_evaluator import HandEvaluator
 
 
 class TestHandEvaluator(unittest.TestCase):

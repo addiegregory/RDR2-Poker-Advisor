@@ -1,10 +1,10 @@
 """
 Save one slot of a screenshot as a new card template.
 
-    python vision/save_template.py hand02_flop_full.png 3 9H
+    python -m rdr2_advisor.vision.save_template hand02_flop_full.png 3 9H
 
 Slot numbers count from 1, left to right. The slot image is written to
-vision/templates/community/9H.png. Then run build_glyph_templates.py so the
+rdr2_advisor/vision/templates/community/9H.png. Then run scripts/build_glyph_templates.py so the
 rank and suit glyphs are rebuilt, and move that hand to the dev split in
 labels.csv (the templates now came from it).
 
@@ -18,17 +18,16 @@ from pathlib import Path
 
 import cv2
 
-# Let this file run as a script and still import the vision package.
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+# Let this file run as a script and still import the rdr2_advisor package.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from vision.glyphs import normalize_slot, split_card_code
-from vision.recognizer import BACK, CARD, load_templates, recognize_slot
-from vision.regions import COMMUNITY_SLOTS, crop_community_slots, load_regions
+from rdr2_advisor.vision.glyphs import normalize_slot, split_card_code
+from rdr2_advisor.vision.recognizer import BACK, CARD, load_templates, recognize_slot
+from rdr2_advisor.vision.regions import COMMUNITY_SLOTS, crop_community_slots, load_regions
 
 
-VISION_DIR = Path(__file__).parent
-SCREENSHOT_DIR = VISION_DIR / "screenshots"
-CARD_DIR = VISION_DIR / "templates" / "community"
+from rdr2_advisor.paths import CARD_TEMPLATE_DIR as CARD_DIR
+from rdr2_advisor.paths import SCREENSHOT_DIR
 
 
 class TemplateError(ValueError):
@@ -70,7 +69,7 @@ def save_template(slot, code, templates, card_dir=CARD_DIR, force=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Save a screenshot slot as a card template.")
-    parser.add_argument("screenshot", type=Path, help="full screenshot (a path, or a name in vision/screenshots)")
+    parser.add_argument("screenshot", type=Path, help="full screenshot (a path, or a name in data/screenshots)")
     parser.add_argument("slot", type=int, help="slot number from 1 to 5, left to right")
     parser.add_argument("code", help="the card, such as 9H, 10S or QD")
     parser.add_argument("--force", action="store_true", help="skip the safety checks")
@@ -93,7 +92,7 @@ def main(argv=None):
         sys.exit(f"Not saved: {error}")
 
     print(f"Saved {saved}")
-    print("Next: run vision/build_glyph_templates.py, then move this hand to the dev split in labels.csv.")
+    print("Next: run scripts/build_glyph_templates.py, then move this hand to the dev split in data/labels.csv.")
 
 
 if __name__ == "__main__":

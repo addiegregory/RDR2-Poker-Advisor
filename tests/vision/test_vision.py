@@ -6,9 +6,9 @@ except ImportError:  # the command-line advisor does not need OpenCV
     cv2 = None
 
 if cv2 is not None:
-    from vision.evaluate import evaluate, read_labels
-    from vision.recognizer import load_templates
-    from vision.regions import load_regions
+    from rdr2_advisor.vision.evaluate import evaluate, read_labels
+    from rdr2_advisor.vision.recognizer import load_templates
+    from rdr2_advisor.vision.regions import load_regions
 
 
 @unittest.skipIf(cv2 is None, "needs opencv-python and numpy")

@@ -8,7 +8,7 @@ from unittest import mock
 try:
     import cv2
     import numpy as np
-    from vision import capture
+    from rdr2_advisor.vision import capture
 except ImportError:  # the command-line advisor needs none of these packages
     cv2 = None
     np = None

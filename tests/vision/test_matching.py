@@ -9,8 +9,8 @@ except ImportError:  # the command-line advisor needs neither package
     np = None
 
 if cv2 is not None:
-    from vision.glyphs import SLOT_HEIGHT, SLOT_WIDTH, extract_glyphs
-    from vision.matching import (
+    from rdr2_advisor.vision.glyphs import SLOT_HEIGHT, SLOT_WIDTH, extract_glyphs
+    from rdr2_advisor.vision.matching import (
         load_glyph_templates,
         match_rank,
         match_suit,
@@ -18,12 +18,11 @@ if cv2 is not None:
         shifted,
         suit_color
     )
-    from vision.regions import crop_community_slots, load_regions
+    from rdr2_advisor.vision.regions import crop_community_slots, load_regions
 
 
-VISION_DIR = Path(__file__).resolve().parent.parent / "vision"
-CARD_DIR = VISION_DIR / "templates" / "community"
-SCREENSHOT_DIR = VISION_DIR / "screenshots"
+from rdr2_advisor.paths import CARD_TEMPLATE_DIR as CARD_DIR
+from rdr2_advisor.paths import SCREENSHOT_DIR
 
 CREAM = (235, 240, 245)
 KNOWN_CARDS = {"QD": ("Q", "D"), "10S": ("10", "S"), "7S": ("7", "S"),

@@ -1,6 +1,6 @@
 import unittest
 
-from advisor import PokerAdvisor
+from rdr2_advisor.engine.advisor import PokerAdvisor
 
 
 class TestPokerAdvisor(unittest.TestCase):

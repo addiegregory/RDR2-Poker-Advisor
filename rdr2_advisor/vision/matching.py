@@ -13,7 +13,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from vision.glyphs import RANKS, SUITS
+from rdr2_advisor.vision.glyphs import RANKS, SUITS
 
 
 GLYPH_TEMPLATE_DIR = Path(__file__).parent / "templates" / "glyphs"

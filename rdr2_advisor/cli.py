@@ -1,7 +1,7 @@
-from advisor import PokerAdvisor
-from card_parser import parse_cards, validate_unique_cards
-from hand_evaluator import HandEvaluator
-from probability import ProbabilitySimulator
+from rdr2_advisor.engine.advisor import PokerAdvisor
+from rdr2_advisor.engine.card_parser import parse_cards, validate_unique_cards
+from rdr2_advisor.engine.hand_evaluator import HandEvaluator
+from rdr2_advisor.engine.probability import ProbabilitySimulator
 
 
 def get_cards(prompt, valid_counts):

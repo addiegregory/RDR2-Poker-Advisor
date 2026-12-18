@@ -1,4 +1,4 @@
-from card import Card
+from rdr2_advisor.engine.card import Card
 
 
 SUIT_CODES = {

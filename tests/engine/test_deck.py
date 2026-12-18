@@ -1,6 +1,6 @@
 import unittest
-from card import Card
-from deck import Deck
+from rdr2_advisor.engine.card import Card
+from rdr2_advisor.engine.deck import Deck
 
 
 class TestDeck(unittest.TestCase):

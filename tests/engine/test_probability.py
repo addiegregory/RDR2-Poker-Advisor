@@ -1,7 +1,7 @@
 import unittest
 
-from card_parser import parse_cards
-from probability import ProbabilitySimulator
+from rdr2_advisor.engine.card_parser import parse_cards
+from rdr2_advisor.engine.probability import ProbabilitySimulator
 
 
 class TestProbabilitySimulator(unittest.TestCase):

@@ -9,7 +9,7 @@ except ImportError:  # the command-line advisor needs neither package
     cv2 = None
     np = None
 
-from vision.regions import (
+from rdr2_advisor.vision.regions import (
     COMMUNITY_SLOTS,
     RegionsError,
     box_to_fractions,
@@ -22,7 +22,7 @@ from vision.regions import (
 )
 
 
-SCREENSHOT_DIR = Path(__file__).resolve().parent.parent / "vision" / "screenshots"
+from rdr2_advisor.paths import SCREENSHOT_DIR
 STAGES = ("preflop", "flop", "turn", "river")
 
 # The boxes originally drawn on the hand01 screenshots (3840x1620).

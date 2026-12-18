@@ -1,11 +1,11 @@
 """
 Measure how well the recognizer reads the community cards.
 
-    python vision/evaluate.py                 # score every labeled screenshot
-    python vision/evaluate.py --stress 400    # also run the synthetic stress test
-    python vision/evaluate.py --json out.json # save the numbers
+    python -m rdr2_advisor.vision.evaluate                 # score every labeled screenshot
+    python -m rdr2_advisor.vision.evaluate --stress 400    # also run the synthetic stress test
+    python -m rdr2_advisor.vision.evaluate --json out.json # save the numbers
 
-Labels live in vision/labels.csv: filename, player_cards, community_cards, split.
+Labels live in data/labels.csv: filename, player_cards, community_cards, split.
 The split column keeps the evaluation honest:
 
     dev   hands the templates were built from (or settings were tuned on).
@@ -14,8 +14,8 @@ The split column keeps the evaluation honest:
           to quote. If you add a template from a test hand, move that hand to
           dev and capture fresh test hands.
 
-Each hand is found as a full screenshot in vision/screenshots, or, when only a
-small crop is kept in git, as vision/eval/<name>_community.png.
+Each hand is found as a full screenshot in data/screenshots, or, when only a
+small crop is kept in git, as data/eval/<name>_community.png.
 
 Every slot ends as one of:
     correct   read as the labeled card (or as a face-down card when undealt)
@@ -30,20 +30,17 @@ from pathlib import Path
 
 import cv2
 
-# Let this file run as a script and still import the vision package.
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+# Let this file run as a script and still import the rdr2_advisor package.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from vision.glyphs import split_card_code
-from vision.recognizer import BACK, CARD, UNKNOWN, load_templates, recognize_slots
-from vision.regions import COMMUNITY_SLOTS, crop_community_slots, load_regions, split_slots
-from vision.stress import SEVERITIES, stress_test
+from rdr2_advisor.vision.glyphs import split_card_code
+from rdr2_advisor.vision.recognizer import BACK, CARD, UNKNOWN, load_templates, recognize_slots
+from rdr2_advisor.vision.regions import COMMUNITY_SLOTS, crop_community_slots, load_regions, split_slots
+from rdr2_advisor.vision.stress import SEVERITIES, stress_test
 
 
-VISION_DIR = Path(__file__).parent
-LABELS_PATH = VISION_DIR / "labels.csv"
-SCREENSHOT_DIR = VISION_DIR / "screenshots"
-EVAL_DIR = VISION_DIR / "eval"
-CARD_DIR = VISION_DIR / "templates" / "community"
+from rdr2_advisor.paths import CARD_TEMPLATE_DIR as CARD_DIR
+from rdr2_advisor.paths import EVAL_DIR, LABELS_PATH, SCREENSHOT_DIR
 
 SPLITS = ("dev", "test")
 OUTCOMES = ("correct", "unknown", "wrong")

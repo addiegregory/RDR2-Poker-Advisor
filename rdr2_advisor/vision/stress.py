@@ -20,8 +20,8 @@ instead-of-guess rules behave under damage.
 import cv2
 import numpy as np
 
-from vision.glyphs import SLOT_HEIGHT, SLOT_WIDTH, normalize_slot
-from vision.recognizer import BACK, CARD, UNKNOWN, recognize_slot
+from rdr2_advisor.vision.glyphs import SLOT_HEIGHT, SLOT_WIDTH, normalize_slot
+from rdr2_advisor.vision.recognizer import BACK, CARD, UNKNOWN, recognize_slot
 
 
 COVER_COLORS = ((235, 240, 245), (30, 30, 30), (60, 60, 200), (200, 80, 40))
