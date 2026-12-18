@@ -9,7 +9,6 @@ a rank or suit, the mask keeps the pixels that most of them agree on.
 Run it again whenever you add a new card image:
     python vision/build_glyph_templates.py
 """
-
 import sys
 from pathlib import Path
 
@@ -19,22 +18,12 @@ import numpy as np
 # Let this file run as a script and still import the vision package.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from vision.glyphs import RANKS, SUITS, extract_glyphs
+from vision.glyphs import extract_glyphs, split_card_code
 
 
 VISION_DIR = Path(__file__).parent
 CARD_DIR = VISION_DIR / "templates" / "community"
 GLYPH_DIR = VISION_DIR / "templates" / "glyphs"
-
-
-def split_card_code(code):
-    """'10S' -> ('10', 'S'). Returns None for names that are not cards."""
-    rank, suit = code[:-1].upper(), code[-1:].upper()
-
-    if rank in RANKS and suit in SUITS:
-        return rank, suit
-
-    return None
 
 
 def majority(masks):
