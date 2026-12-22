@@ -1,5 +1,4 @@
 import unittest
-from pathlib import Path
 
 try:
     import cv2
