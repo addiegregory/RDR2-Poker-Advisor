@@ -1,4 +1,4 @@
-# RDR2 Poker Advisor
+# Poker Vision & Decision Engine
 
 [![Tests](https://github.com/addiegregory/RDR2-Poker-Advisor/actions/workflows/tests.yml/badge.svg)](https://github.com/addiegregory/RDR2-Poker-Advisor/actions/workflows/tests.yml)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776ab)
