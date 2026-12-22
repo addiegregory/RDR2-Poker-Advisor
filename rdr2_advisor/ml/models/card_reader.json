@@ -1,0 +1,23 @@
+{
+  "rank_temperature": 1.2542,
+  "suit_temperature": 0.9281,
+  "threshold": 0.945,
+  "conformal_cutoff": 0.17614344690801154,
+  "max_risk": 0.002,
+  "miss_rate": 0.1,
+  "unsure_cards_used": 510,
+  "input_box": [
+    16,
+    132,
+    14,
+    88
+  ],
+  "trained_with": {
+    "epochs": 14,
+    "cards_per_epoch": 30000,
+    "batch": 128,
+    "learning_rate": 0.003,
+    "seed": 0,
+    "parameters": 704769
+  }
+}

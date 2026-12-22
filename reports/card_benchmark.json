@@ -1,0 +1,574 @@
+{
+  "test_typefaces": {
+    "cards": 20000,
+    "accuracy": 0.97455,
+    "rank_accuracy": 0.97565,
+    "suit_accuracy": 0.9989,
+    "calibration_error_before": 0.012631021351311748,
+    "calibration_error_after": 0.009003343872075803,
+    "answered": 0.9429,
+    "error_rate_when_answering": 0.0025983667409057165,
+    "wrong_answers": 49,
+    "top_guess_right_when_unsure": 0.5971978984238179,
+    "shortlist_holds_card": 0.7548161120840631,
+    "shortlist_size": 1.5096322241681261,
+    "common_mistakes": {
+      "4 read as Q": 114,
+      "A read as Q": 88,
+      "4 read as 9": 55,
+      "2 read as 3": 50,
+      "A read as 10": 28,
+      "7 read as 2": 23,
+      "6 read as 8": 19,
+      "7 read as 3": 14
+    },
+    "reliability_before": [
+      [
+        0.18816440775960558,
+        0.25,
+        4
+      ],
+      [
+        0.2703836936403379,
+        0.6,
+        5
+      ],
+      [
+        0.35060946007015853,
+        0.4,
+        25
+      ],
+      [
+        0.4604208720684694,
+        0.4067796610169492,
+        59
+      ],
+      [
+        0.5490091367166564,
+        0.3135593220338983,
+        118
+      ],
+      [
+        0.648697133191671,
+        0.40875912408759124,
+        137
+      ],
+      [
+        0.7520054754870706,
+        0.5117647058823529,
+        170
+      ],
+      [
+        0.8505046840294564,
+        0.6784140969162996,
+        227
+      ],
+      [
+        0.998372103978106,
+        0.9929368995066217,
+        19255
+      ]
+    ],
+    "reliability_after": [
+      [
+        0.16337389546321585,
+        0.25,
+        4
+      ],
+      [
+        0.26120504038702586,
+        0.5,
+        16
+      ],
+      [
+        0.35678935243224685,
+        0.3225806451612903,
+        31
+      ],
+      [
+        0.45966701818062194,
+        0.36470588235294116,
+        85
+      ],
+      [
+        0.5512672536899289,
+        0.35625,
+        160
+      ],
+      [
+        0.6521636274769361,
+        0.4853801169590643,
+        171
+      ],
+      [
+        0.7553674843939521,
+        0.6105263157894737,
+        190
+      ],
+      [
+        0.8541324041966495,
+        0.7272727272727273,
+        264
+      ],
+      [
+        0.9978213759365597,
+        0.9954924262277897,
+        19079
+      ]
+    ],
+    "risk_coverage": [
+      [
+        0.02,
+        0.0
+      ],
+      [
+        0.0366,
+        0.0
+      ],
+      [
+        0.0532,
+        0.0
+      ],
+      [
+        0.0698,
+        0.0
+      ],
+      [
+        0.0864,
+        0.0
+      ],
+      [
+        0.10305,
+        0.0
+      ],
+      [
+        0.11965,
+        0.0
+      ],
+      [
+        0.13625,
+        0.0
+      ],
+      [
+        0.15285,
+        0.0
+      ],
+      [
+        0.16945,
+        0.0
+      ],
+      [
+        0.1861,
+        0.0
+      ],
+      [
+        0.2027,
+        0.0
+      ],
+      [
+        0.2193,
+        0.0
+      ],
+      [
+        0.2359,
+        0.0
+      ],
+      [
+        0.2525,
+        0.0
+      ],
+      [
+        0.26915,
+        0.0
+      ],
+      [
+        0.28575,
+        0.0
+      ],
+      [
+        0.30235,
+        0.0
+      ],
+      [
+        0.31895,
+        0.0
+      ],
+      [
+        0.33555,
+        0.0
+      ],
+      [
+        0.3522,
+        0.0
+      ],
+      [
+        0.3688,
+        0.0
+      ],
+      [
+        0.3854,
+        0.0
+      ],
+      [
+        0.402,
+        0.0
+      ],
+      [
+        0.4186,
+        0.0
+      ],
+      [
+        0.43525,
+        0.0
+      ],
+      [
+        0.45185,
+        0.0
+      ],
+      [
+        0.46845,
+        0.0
+      ],
+      [
+        0.48505,
+        0.0
+      ],
+      [
+        0.50165,
+        0.0
+      ],
+      [
+        0.5183,
+        0.0
+      ],
+      [
+        0.5349,
+        0.0
+      ],
+      [
+        0.5515,
+        0.0
+      ],
+      [
+        0.5681,
+        0.0
+      ],
+      [
+        0.5847,
+        0.0
+      ],
+      [
+        0.60135,
+        0.0
+      ],
+      [
+        0.61795,
+        0.0
+      ],
+      [
+        0.63455,
+        0.0
+      ],
+      [
+        0.65115,
+        0.0
+      ],
+      [
+        0.66775,
+        0.0
+      ],
+      [
+        0.6844,
+        0.0
+      ],
+      [
+        0.701,
+        0.0
+      ],
+      [
+        0.7176,
+        0.0
+      ],
+      [
+        0.7342,
+        0.0
+      ],
+      [
+        0.7508,
+        0.0
+      ],
+      [
+        0.76745,
+        0.0
+      ],
+      [
+        0.78405,
+        0.0
+      ],
+      [
+        0.80065,
+        0.0
+      ],
+      [
+        0.81725,
+        0.0
+      ],
+      [
+        0.83385,
+        0.0
+      ],
+      [
+        0.8505,
+        0.0
+      ],
+      [
+        0.8671,
+        0.0
+      ],
+      [
+        0.8837,
+        5.6580287427860135e-05
+      ],
+      [
+        0.9003,
+        0.00022214817283127845
+      ],
+      [
+        0.9169,
+        0.0004907841640309739
+      ],
+      [
+        0.93355,
+        0.0014460928712977344
+      ],
+      [
+        0.95015,
+        0.0037888754407198865
+      ],
+      [
+        0.96675,
+        0.007964830618050167
+      ],
+      [
+        0.98335,
+        0.015304825341943357
+      ],
+      [
+        1.0,
+        0.02545
+      ]
+    ]
+  },
+  "each_typeface": {
+    "Ewert-Regular": 0.847,
+    "SquadaOne-Regular": 0.863,
+    "GermaniaOne-Regular": 0.918,
+    "Bungee-Regular": 0.919,
+    "YanoneKaffeesatz[wght]": 0.988,
+    "Arbutus-Regular": 0.992,
+    "Kameron[wght]": 0.993,
+    "AlfaSlabOne-Regular": 0.997,
+    "Coustard-Black": 0.997,
+    "Graduate-Regular": 0.998,
+    "RibeyeMarrow-Regular": 0.998,
+    "Arvo-Bold": 0.999,
+    "Chonburi-Regular": 0.999,
+    "InknutAntiqua-Black": 0.999,
+    "PatuaOne-Regular": 0.999,
+    "ZillaSlab-Bold": 0.999
+  },
+  "screenshots": {
+    "cnn": {
+      "correct": 20,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "template": {
+      "correct": 20,
+      "unknown": 0,
+      "wrong": 0
+    },
+    "cards": [
+      {
+        "file": "hand01_flop_full.png",
+        "truth": "QD",
+        "cnn": "QD",
+        "confidence": 0.9853,
+        "detail": "QD read by the network"
+      },
+      {
+        "file": "hand01_flop_full.png",
+        "truth": "10S",
+        "cnn": "10S",
+        "confidence": 1.0,
+        "detail": "10S read by the network"
+      },
+      {
+        "file": "hand01_flop_full.png",
+        "truth": "7S",
+        "cnn": "7S",
+        "confidence": 0.9971,
+        "detail": "7S read by the network"
+      },
+      {
+        "file": "hand01_turn_full.png",
+        "truth": "QD",
+        "cnn": "QD",
+        "confidence": 0.9853,
+        "detail": "QD read by the network"
+      },
+      {
+        "file": "hand01_turn_full.png",
+        "truth": "10S",
+        "cnn": "10S",
+        "confidence": 1.0,
+        "detail": "10S read by the network"
+      },
+      {
+        "file": "hand01_turn_full.png",
+        "truth": "7S",
+        "cnn": "7S",
+        "confidence": 0.9971,
+        "detail": "7S read by the network"
+      },
+      {
+        "file": "hand01_turn_full.png",
+        "truth": "6D",
+        "cnn": "6D",
+        "confidence": 1.0,
+        "detail": "6D read by the network"
+      },
+      {
+        "file": "hand01_river_full.png",
+        "truth": "QD",
+        "cnn": "QD",
+        "confidence": 0.9853,
+        "detail": "QD read by the network"
+      },
+      {
+        "file": "hand01_river_full.png",
+        "truth": "10S",
+        "cnn": "10S",
+        "confidence": 1.0,
+        "detail": "10S read by the network"
+      },
+      {
+        "file": "hand01_river_full.png",
+        "truth": "7S",
+        "cnn": "7S",
+        "confidence": 0.9971,
+        "detail": "7S read by the network"
+      },
+      {
+        "file": "hand01_river_full.png",
+        "truth": "6D",
+        "cnn": "6D",
+        "confidence": 1.0,
+        "detail": "6D read by the network"
+      },
+      {
+        "file": "hand01_river_full.png",
+        "truth": "8S",
+        "cnn": "8S",
+        "confidence": 1.0,
+        "detail": "8S read by the network"
+      }
+    ]
+  },
+  "hole_cards": {
+    "views": 8,
+    "correct": 8,
+    "unknown": 0,
+    "wrong": 0,
+    "cards": [
+      {
+        "file": "hand01_preflop_full.png",
+        "truth": "4S",
+        "top_guess": "4S",
+        "probability": 1.0,
+        "outcome": "correct"
+      },
+      {
+        "file": "hand01_preflop_full.png",
+        "truth": "2C",
+        "top_guess": "2C",
+        "probability": 0.9999,
+        "outcome": "correct"
+      },
+      {
+        "file": "hand01_flop_full.png",
+        "truth": "4S",
+        "top_guess": "4S",
+        "probability": 1.0,
+        "outcome": "correct"
+      },
+      {
+        "file": "hand01_flop_full.png",
+        "truth": "2C",
+        "top_guess": "2C",
+        "probability": 0.9999,
+        "outcome": "correct"
+      },
+      {
+        "file": "hand01_turn_full.png",
+        "truth": "4S",
+        "top_guess": "4S",
+        "probability": 1.0,
+        "outcome": "correct"
+      },
+      {
+        "file": "hand01_turn_full.png",
+        "truth": "2C",
+        "top_guess": "2C",
+        "probability": 0.9996,
+        "outcome": "correct"
+      },
+      {
+        "file": "hand01_river_full.png",
+        "truth": "4S",
+        "top_guess": "4S",
+        "probability": 1.0,
+        "outcome": "correct"
+      },
+      {
+        "file": "hand01_river_full.png",
+        "truth": "2C",
+        "top_guess": "2C",
+        "probability": 0.9999,
+        "outcome": "correct"
+      }
+    ]
+  },
+  "stress": {
+    "mild": {
+      "trials": 2000,
+      "cnn": {
+        "correct": 2000,
+        "unknown": 0,
+        "wrong": 0
+      },
+      "template": {
+        "correct": 1689,
+        "unknown": 311,
+        "wrong": 0
+      },
+      "cnn_mistakes": {}
+    },
+    "harsh": {
+      "trials": 2000,
+      "cnn": {
+        "correct": 1317,
+        "unknown": 682,
+        "wrong": 1
+      },
+      "template": {
+        "correct": 76,
+        "unknown": 1924,
+        "wrong": 0
+      },
+      "cnn_mistakes": {
+        "QD read as 6D": 1
+      }
+    }
+  }
+}

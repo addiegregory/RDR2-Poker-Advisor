@@ -96,18 +96,31 @@ def back_score(slot, back_template):
     return float(score) if np.isfinite(score) else 0.0
 
 
-def recognize_slot(slot, templates):
-    """Read one slot (a BGR image, any size) and return a SlotResult."""
-    slot = normalize_slot(slot)
+def read_non_card(slot, back_template):
+    """Return a result for a face-down card or a slot with no card, else None.
 
-    if templates.back is not None and blue_share(slot) >= BACK_MIN_BLUE_SHARE:
-        score = back_score(slot, templates.back)
+    slot must already be normalized. Every reader shares this check, so they only
+    have to deal with face-up cards.
+    """
+    if back_template is not None and blue_share(slot) >= BACK_MIN_BLUE_SHARE:
+        score = back_score(slot, back_template)
 
         if score >= BACK_MIN_SCORE:
             return SlotResult(BACK, None, score, "face-down card")
 
     if paper_share(slot) < NO_CARD_MAX_PAPER_SHARE:
         return SlotResult(UNKNOWN, None, 0.0, NO_CARD_DETAIL)
+
+    return None
+
+
+def recognize_slot(slot, templates):
+    """Read one slot (a BGR image, any size) and return a SlotResult."""
+    slot = normalize_slot(slot)
+    result = read_non_card(slot, templates.back)
+
+    if result is not None:
+        return result
 
     glyphs = extract_glyphs(slot)
     rank = match_rank(glyphs, templates.rank)

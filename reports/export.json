@@ -1,0 +1,47 @@
+{
+  "parameters": 704769,
+  "settings": {
+    "rank_temperature": 1.2542,
+    "suit_temperature": 0.9281,
+    "threshold": 0.945,
+    "conformal_cutoff": 0.17614344690801154,
+    "max_risk": 0.002,
+    "miss_rate": 0.1,
+    "unsure_cards_used": 510,
+    "input_box": [
+      16,
+      132,
+      14,
+      88
+    ],
+    "trained_with": {
+      "epochs": 14,
+      "cards_per_epoch": 30000,
+      "batch": 128,
+      "learning_rate": 0.003,
+      "seed": 0,
+      "parameters": 704769
+    }
+  },
+  "latency_note": "one full board (5 cards), one CPU thread",
+  "pytorch": {
+    "median_ms": 3.818,
+    "p95_ms": 4.26
+  },
+  "onnx": {
+    "median_ms": 2.157,
+    "p95_ms": 2.299,
+    "size_kb": 2789,
+    "accuracy": 0.9925,
+    "agrees_with_pytorch": 1.0,
+    "largest_logit_gap": 1e-05
+  },
+  "onnx_int8": {
+    "median_ms": 1.074,
+    "p95_ms": 1.137,
+    "size_kb": 732,
+    "accuracy": 0.9922,
+    "agrees_with_pytorch": 0.9998,
+    "largest_logit_gap": 2.30571
+  }
+}
