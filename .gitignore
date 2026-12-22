@@ -226,3 +226,13 @@ data/card_crops/
 # Local full-size captures; hand01 screenshots stay tracked as test fixtures
 data/screenshots/*
 !data/screenshots/hand01_*.png
+# Fonts are downloaded by rdr2_advisor.ml.fonts
+data/fonts/
+
+# Card crops saved when someone corrects the reader
+data/corrections/
+
+# Experiment tracking and training output
+mlruns/
+mlflow.db
+runs/

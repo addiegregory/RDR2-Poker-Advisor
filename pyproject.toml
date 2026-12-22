@@ -21,6 +21,19 @@ dependencies = [
 dev = [
     "pytest==9.2.0",
 ]
+# Run the trained models.
+onnx = [
+    "onnxruntime==1.29.0",
+]
+# Train, calibrate, export and benchmark them. Includes everything in onnx.
+ml = [
+    "onnxruntime==1.29.0",
+    "torch==2.16.0",
+    "onnx==1.24.0",
+    "onnxscript==0.7.2",
+    "pillow>=12",
+    "matplotlib>=3.10",
+]
 
 [project.scripts]
 rdr2-advisor = "rdr2_advisor.cli:main"
@@ -36,6 +49,12 @@ include = ["rdr2_advisor*"]
     "regions.json",
     "templates/community/*.png",
     "templates/glyphs/*.png",
+]
+
+"rdr2_advisor.ml" = [
+    "fonts.json",
+    "models/*.onnx",
+    "models/*.json",
 ]
 
 [tool.pytest.ini_options]

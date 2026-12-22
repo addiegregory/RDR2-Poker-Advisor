@@ -1,0 +1,9 @@
+filename,card,rank_x,rank_y,suit_x,suit_y
+hand01_preflop_full.png,4S,1787,1056,1786,1100
+hand01_preflop_full.png,2C,1935,1027,1922,1068
+hand01_flop_full.png,4S,1775,1049,1774,1093
+hand01_flop_full.png,2C,1925,1019,1911,1061
+hand01_turn_full.png,4S,1763,1034,1763,1078
+hand01_turn_full.png,2C,1914,1004,1900,1045
+hand01_river_full.png,4S,1765,1056,1765,1099
+hand01_river_full.png,2C,1914,1025,1900,1068

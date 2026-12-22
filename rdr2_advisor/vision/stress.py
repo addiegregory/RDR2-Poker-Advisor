@@ -41,8 +41,11 @@ SEVERITIES = {"mild": MILD, "harsh": HARSH}
 
 
 def perturb(slot, rng, severity="mild"):
-    """Return a damaged copy of a slot image. rng is a numpy Generator."""
-    level = SEVERITIES[severity]
+    """Return a damaged copy of a slot image. rng is a numpy Generator.
+
+    severity is a name from SEVERITIES or a dict with the same keys.
+    """
+    level = severity if isinstance(severity, dict) else SEVERITIES[severity]
     image = normalize_slot(slot).copy()
 
     # Misalignment: a little rotation, scale and shift.

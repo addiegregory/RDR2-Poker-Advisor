@@ -1,0 +1,23 @@
+[
+  {
+    "seed": 0,
+    "held_out_typefaces": 0.975,
+    "real_cards": "13 of 13",
+    "real_cards_mild_damage": 1.0,
+    "real_cards_harsh_damage": 0.969
+  },
+  {
+    "seed": 1,
+    "held_out_typefaces": 0.9763,
+    "real_cards": "13 of 13",
+    "real_cards_mild_damage": 1.0,
+    "real_cards_harsh_damage": 0.965
+  },
+  {
+    "seed": 2,
+    "held_out_typefaces": 0.9727,
+    "real_cards": "13 of 13",
+    "real_cards_mild_damage": 1.0,
+    "real_cards_harsh_damage": 0.966
+  }
+]
