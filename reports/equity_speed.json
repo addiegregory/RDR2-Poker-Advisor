@@ -1,0 +1,19 @@
+{
+  "hand": "AS KH",
+  "board": "QS JC 4D",
+  "opponents": 1,
+  "deals": 5000,
+  "exact_equity": 0.6185354936973808,
+  "original_simulator": {
+    "equity": 0.6172,
+    "median_ms": 651.663
+  },
+  "fast_simulator": {
+    "equity": 0.627,
+    "median_ms": 1.715
+  },
+  "network": {
+    "equity": 0.6012973785400391,
+    "median_ms": 0.064
+  }
+}
