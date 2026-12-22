@@ -1,0 +1,66 @@
+# Rebuild every model and report with: dvc repro
+stages:
+  fonts:
+    cmd: python -m rdr2_advisor.ml.fonts
+    deps:
+      - rdr2_advisor/ml/fonts.json
+      - rdr2_advisor/ml/fonts.py
+    outs:
+      - data/fonts:
+          persist: true
+
+  train_cards:
+    cmd: python -m rdr2_advisor.ml.train_cards
+    deps:
+      - data/fonts
+      - rdr2_advisor/ml/model.py
+      - rdr2_advisor/ml/synthetic.py
+      - rdr2_advisor/ml/train_cards.py
+      - rdr2_advisor/vision/stress.py
+    outs:
+      - runs/card_reader.pt
+
+  export_cards:
+    cmd: python -m rdr2_advisor.ml.export_cards
+    deps:
+      - runs/card_reader.pt
+      - rdr2_advisor/ml/calibration.py
+      - rdr2_advisor/ml/export_cards.py
+    outs:
+      - rdr2_advisor/ml/models/card_reader.onnx:
+          cache: false
+      - rdr2_advisor/ml/models/card_reader_int8.onnx:
+          cache: false
+      - rdr2_advisor/ml/models/card_reader.json:
+          cache: false
+    metrics:
+      - reports/export.json:
+          cache: false
+
+  benchmark_cards:
+    cmd: python -m rdr2_advisor.ml.benchmark_cards
+    deps:
+      - data/labels.csv
+      - data/hole_card_points.csv
+      - rdr2_advisor/ml/benchmark_cards.py
+      - rdr2_advisor/ml/hole_cards.py
+      - rdr2_advisor/ml/reader.py
+      - rdr2_advisor/ml/models/card_reader.onnx
+      - rdr2_advisor/ml/models/card_reader.json
+    metrics:
+      - reports/card_benchmark.json:
+          cache: false
+
+  train_equity:
+    cmd: python -m rdr2_advisor.ml.train_equity
+    deps:
+      - rdr2_advisor/engine/fast_equity.py
+      - rdr2_advisor/ml/equity_model.py
+      - rdr2_advisor/ml/equity_reader.py
+      - rdr2_advisor/ml/train_equity.py
+    outs:
+      - rdr2_advisor/ml/models/equity.onnx:
+          cache: false
+    metrics:
+      - reports/equity.json:
+          cache: false
