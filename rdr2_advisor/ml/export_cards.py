@@ -23,6 +23,7 @@ from onnxruntime.quantization.shape_inference import quant_pre_process
 
 from rdr2_advisor.ml import calibration
 from rdr2_advisor.ml.model import INPUT_BOX, count_parameters, predict_logits, to_input
+from rdr2_advisor.ml.onnx_files import strip_debug_info
 from rdr2_advisor.ml.reader import MODEL_PATH, SETTINGS_PATH
 from rdr2_advisor.ml.train_cards import CHECKPOINT, draw_cards, load_checkpoint
 from rdr2_advisor.paths import REPO_DIR
@@ -72,6 +73,7 @@ def export_onnx(model, path):
         dynamic_shapes=({0: torch.export.Dim("batch")},), dynamo=True, external_data=False,
         verbose=False
     )
+    strip_debug_info(path)
 
 
 class Batches(CalibrationDataReader):
@@ -94,6 +96,8 @@ def quantize(images, source, target):
             str(prepared), str(target), Batches(images), quant_format=QuantFormat.QDQ,
             activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=True
         )
+
+    strip_debug_info(target)
 
 
 def open_session(path):

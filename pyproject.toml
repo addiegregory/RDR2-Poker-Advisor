@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rdr2-poker-advisor"
-version = "1.2.0.dev0"
-description = "Poker decision support for Red Dead Redemption 2: a Monte Carlo equity engine plus an OpenCV card reader that says unknown instead of guessing."
+version = "1.2.0"
+description = "Poker decision support for Red Dead Redemption 2: a CNN card reader trained on synthetic cards, plus a Monte Carlo equity engine."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

@@ -28,6 +28,7 @@ from rdr2_advisor.ml.equity_model import (
 )
 from rdr2_advisor.ml.equity_reader import MODEL_PATH, NeuralEquity, encode
 from rdr2_advisor.ml.model import count_parameters
+from rdr2_advisor.ml.onnx_files import strip_debug_info
 from rdr2_advisor.ml.tracking import Run
 from rdr2_advisor.paths import REPO_DIR
 
@@ -171,6 +172,7 @@ def export(model, path=MODEL_PATH):
         output_names=["logit"], dynamic_shapes=({0: batch}, {0: batch}, {0: batch}),
         dynamo=True, external_data=False, verbose=False
     )
+    strip_debug_info(path)
 
 
 def time_call(call, repeats):

@@ -6,6 +6,8 @@ Notable changes to this project. The format follows
 
 ## [Unreleased]
 
+## [1.2.0]
+
 ### Added
 - CNN card reader for all 52 cards, trained only on synthetic cards, with temperature scaling, a risk-controlled abstention threshold, conformal shortlists, and ONNX and int8 exports.
 - Benchmark of the CNN against the template matcher, and a check across training seeds.

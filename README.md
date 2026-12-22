@@ -7,6 +7,8 @@
 
 **Poker decision support for *Red Dead Redemption 2*: a neural network that reads the cards after training only on synthetic ones, and a Monte Carlo equity engine that recommends an action. When the reader isn't sure, it asks instead of guessing.**
 
+The card reader and the advisor work on their own today. The planned desktop app connects them.
+
 <p align="center">
   <img src="docs/images/synthetic-to-real.png" alt="Top row: seven synthetic training cards with varied typefaces, colors and blur. Bottom row: seven real game cards, each read correctly by the network with at least 98 percent confidence." width="760">
 </p>
@@ -27,7 +29,7 @@
 |---|---|---|
 | v1.0.0 | Command-line advisor: type in the cards and bets, get a recommendation | Released |
 | v1.1.0 | Card reader for the community cards, plus the evaluation tool | Released |
-| v1.2 | CNN card reader with calibrated confidence, faster simulation with error bars, neural equity model | In progress |
+| v1.2 | CNN card reader with calibrated confidence, faster simulation with error bars, neural equity model | Released |
 | v2.0 | Desktop panel: press a hotkey, check the scanned cards, click Analyze | Planned |
 
 The full plan lives in the [milestones](https://github.com/addiegregory/RDR2-Poker-Advisor/milestones).
@@ -179,7 +181,7 @@ rdr2_advisor/     the installable package
   vision/         screen capture, saved regions, template reading and evaluation
   ml/             synthetic data, CNN and equity training, calibration, ONNX inference
   cli.py          the command-line advisor
-reports/          measured results behind every number in this README
+reports/          measured results for the CNN, the equity model and their speed
 scripts/          developer tools: cropping, template building, seed checks and figures
 data/             labels.csv, test screenshots and evaluation crops
 tests/            engine/, vision/ and ml/ tests
